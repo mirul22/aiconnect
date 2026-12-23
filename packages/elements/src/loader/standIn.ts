@@ -15,6 +15,7 @@ export interface StandIn {
   button: HTMLButtonElement;
   // Shows that the chat is on its way: the popup's ripples, or a busy launcher.
   busy(on: boolean): void;
+  // Hands the focus it holds, if any, to the chat's own button. Removing the stand-in alone would drop it.
   remove(): void;
 }
 
@@ -77,7 +78,8 @@ export function drawStandIn(element: HTMLElement, variant: string): StandIn {
   const style = document.createElement('style');
   style.textContent = `${launcherStyles}${HOST_STYLE}`;
   const button = buttonFor(element, variant);
-  host.attachShadow({ mode: 'open' }).append(style, button);
+  const shadow = host.attachShadow({ mode: 'open' });
+  shadow.append(style, button);
   element.before(host);
   return {
     button,
@@ -88,6 +90,11 @@ export function drawStandIn(element: HTMLElement, variant: string): StandIn {
         button.setAttribute('aria-busy', String(on));
       }
     },
-    remove: () => host.remove(),
+    remove() {
+      if (shadow.activeElement) {
+        element.shadowRoot?.querySelector<HTMLElement>(`.${button.className}`)?.focus({ preventScroll: true });
+      }
+      host.remove();
+    },
   };
 }
