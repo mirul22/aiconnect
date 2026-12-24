@@ -40,7 +40,7 @@ function waveMark(size: number, className: string): SVGSVGElement {
   const attributes = {
     class: className, width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
     'stroke-width': WAVE_STROKE_WIDTH, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-    'aria-hidden': 'true', focusable: 'false',
+    'aria-hidden': 'true',
   };
   for (const [name, value] of Object.entries(attributes)) {
     svg.setAttribute(name, String(value));
